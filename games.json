@@ -481,6 +481,32 @@
     "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/079ae4a7ff4b5875adc5c63c4c0b84e5a3e6966b/header.jpg?t=1785424341"
   },
   {
+    "id": 1581678062821445672,
+    "title": "Ynglet (잉글렛? 잉글릿?)",
+    "date": "2026-12-13",
+    "votes": 1,
+    "purchased": false,
+    "playStatus": "시작 전",
+    "uploadStatus": "시작 전",
+    "genres": [
+      "퍼즐",
+      "퍼즐 플랫포머",
+      "미디어 아트"
+    ],
+    "difficulty": "쉬움",
+    "multiplayer": false,
+    "rianfoxPick": false,
+    "playtime": "1~2시간",
+    "regularPrice": 8600,
+    "currentPrice": 4300,
+    "discountPercent": 50,
+    "isOnSale": true,
+    "url": "https://store.steampowered.com/app/1015920/Ynglet/",
+    "reason": "글자를 최소화한 추상 현대 미술처럼 예쁘고 독특해요 단순한 조작으로도 정말 재밌고 머리를 써야 해요 플랫포머지만 플랫포머가 아니라 퍼즐 게임 느낌!!<:baby_fox:1536307224908013599> 난이도는 최고 난이도로 해도 별로 안 어려운 수준이에요<:baby_fox:1536307224908013599>",
+    "note": "8,600원",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1015920/header.jpg?t=1786042248"
+  },
+  {
     "id": 1565686359304306688,
     "title": "Hexologic",
     "date": "2026-10-30",
