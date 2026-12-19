@@ -15,7 +15,7 @@
   <!-- Toast -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-3 rounded-2xl shadow-2xl border border-orange-400/40 font-semibold text-sm"></div>
 
-  <!-- Header (No Discord Channel ID exposed!) -->
+  <!-- Header -->
   <header class="border-b border-orange-950/60 bg-[#18120e]/90 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="flex items-center gap-3.5">
@@ -43,7 +43,11 @@
           <span>스팀 세일 실시간 갱신</span>
         </button>
 
-        <button onclick="openRoulette()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-stone-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-500/20 transition cursor-pointer">
+        <button onclick="openRoulette(true)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-stone-950 text-emerald-300 font-extrabold text-xs sm:text-sm border border-emerald-500/40 transition cursor-pointer">
+          <span>🛍️ 보유 게임 랜덤 뽑기</span>
+        </button>
+
+        <button onclick="openRoulette(false)" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-stone-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-500/20 transition cursor-pointer">
           <span>🎲 미플레이 게임 랜덤 뽑기</span>
         </button>
       </div>
@@ -112,17 +116,21 @@
     <div id="gamesContainer"></div>
   </main>
 
-  <!-- Roulette Modal -->
+  <!-- Roulette Modal with Owned-Only Switcher -->
   <div id="rouletteModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="bg-[#1b1410] border border-orange-500/40 rounded-3xl max-w-md w-full overflow-hidden text-center shadow-2xl">
+      <div class="p-3 bg-[#140e0b] border-b border-stone-800/90 grid grid-cols-2 gap-2">
+        <button id="btnRouletteAll" onclick="openRoulette(false)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-orange-500 text-stone-950 shadow">🎲 전체 미플레이</button>
+        <button id="btnRouletteOwned" onclick="openRoulette(true)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-stone-900 text-stone-400 hover:text-stone-200">🛍️ 보유 미플레이만</button>
+      </div>
       <img id="rouletteImg" src="" alt="" class="w-full h-44 object-cover border-b border-stone-800 hidden" />
-      <div class="p-6 space-y-4">
+      <div id="rouletteContent" class="p-6 space-y-4">
         <p id="rouletteStatus" class="text-xs font-extrabold uppercase tracking-wider text-orange-400">🎉 오늘의 추천 게임 당첨!</p>
         <h2 id="rouletteTitle" class="text-2xl font-black text-white"></h2>
         <div id="rouletteTags" class="flex flex-wrap justify-center gap-1.5"></div>
         <div id="rouletteSpecs" class="text-xs text-stone-300 space-y-1.5 bg-[#120d0a] p-3.5 rounded-2xl border border-stone-800 text-left"></div>
         <div class="flex items-center gap-2 pt-2">
-          <button onclick="openRoulette()" class="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-bold transition cursor-pointer">다시 뽑기</button>
+          <button onclick="openRoulette(rouletteOwnedOnly)" class="flex-1 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-bold transition cursor-pointer">다시 돌리기</button>
           <a id="rouletteSteamLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-stone-950 text-sm font-extrabold transition inline-flex items-center justify-center">스팀 상점 열기 ↗</a>
           <button onclick="closeRoulette()" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-400 text-sm cursor-pointer">닫기</button>
         </div>
@@ -925,8 +933,11 @@
     let onlyRianfoxPick = false;
     let onlyOnSale = false;
     let onlyMultiplayer = false;
+    let onlyPurchased = false;
     let activeMood = "all";
     let viewMode = "grid";
+    let rouletteOwnedOnly = false;
+    let rouletteTimer = null;
 
     function getSteamHeaderImage(url, customImg) {
       if (customImg) return customImg;
@@ -987,6 +998,7 @@
       onlyRianfoxPick = false;
       onlyOnSale = false;
       onlyMultiplayer = false;
+      onlyPurchased = false;
 
       if (id === "fox_pick") onlyRianfoxPick = true;
       else if (id === "big_sale") {
@@ -1015,6 +1027,7 @@
       if (type === "pick") onlyRianfoxPick = !onlyRianfoxPick;
       if (type === "sale") onlyOnSale = !onlyOnSale;
       if (type === "multi") onlyMultiplayer = !onlyMultiplayer;
+      if (type === "owned") onlyPurchased = !onlyPurchased;
       activeMood = "custom";
       renderAll();
     }
@@ -1046,7 +1059,8 @@
         const matchPick = !onlyRianfoxPick || g.rianfoxPick;
         const matchSale = !onlyOnSale || g.isOnSale;
         const matchMulti = !onlyMultiplayer || g.multiplayer;
-        return matchQ && matchSt && matchGenre && matchDiff && matchPick && matchSale && matchMulti;
+        const matchOwned = !onlyPurchased || g.purchased;
+        return matchQ && matchSt && matchGenre && matchDiff && matchPick && matchSale && matchMulti && matchOwned;
       }).sort((a, b) => {
         if (sort === "votesDesc") return (b.votes || 0) - (a.votes || 0);
         if (sort === "discountDesc") return (b.discountPercent || 0) - (a.discountPercent || 0);
@@ -1057,7 +1071,6 @@
     }
 
     function renderAll() {
-      // 1. Mood Presets
       document.getElementById("moodPresetBar").innerHTML = MOOD_PRESETS.map(p => {
         const active = activeMood === p.id;
         return `<button onclick="selectMood('${p.id}')" class="text-left p-3 rounded-2xl border transition-all cursor-pointer ${active ? 'bg-gradient-to-br from-orange-500/25 to-amber-500/15 border-orange-400 shadow-md' : 'bg-[#140f0c]/90 hover:bg-[#1d1612] border-stone-800/90'}">
@@ -1066,7 +1079,6 @@
         </button>`;
       }).join("");
 
-      // 2. KPI Cards
       const total = allGames.length;
       const picks = allGames.filter(g => g.rianfoxPick).length;
       const sales = allGames.filter(g => g.isOnSale).length;
@@ -1096,7 +1108,6 @@
         </div>
       `;
 
-      // 3. Tag Pills
       const genreBtns = [`<button onclick="toggleGenre('전체')" class="px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${selectedGenre === '전체' ? 'bg-orange-500 text-stone-950' : 'bg-stone-800 text-stone-300 hover:bg-stone-700'}">전체</button>`]
         .concat(GENRE_TAGS.map(t => `<button onclick="toggleGenre('${t}')" class="px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${selectedGenre === t ? 'bg-orange-500 text-stone-950' : 'bg-stone-800 text-stone-300 hover:bg-stone-700'}">#${t}</button>`))
         .join("");
@@ -1107,10 +1118,10 @@
         <span class="text-stone-700 mx-1">|</span>
         <button onclick="toggleSpecial('pick')" class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${onlyRianfoxPick ? 'bg-orange-500 text-stone-950 border-orange-400' : 'bg-orange-500/10 text-orange-300 border-orange-500/30'}">🦊 리안뽁스 취향!</button>
         <button onclick="toggleSpecial('sale')" class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${onlyOnSale ? 'bg-emerald-500 text-stone-950 border-emerald-400' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'}">🔥 스팀 세일 중만 보기</button>
+        <button onclick="toggleSpecial('owned')" class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${onlyPurchased ? 'bg-amber-400 text-stone-950 border-amber-300' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'}">🛍️ 보유 게임만</button>
         <button onclick="toggleSpecial('multi')" class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${onlyMultiplayer ? 'bg-sky-500 text-stone-950 border-sky-400' : 'bg-sky-500/10 text-sky-300 border-sky-500/30'}">🤝 멀티 가능</button>
       `;
 
-      // 4. Game Cards
       const list = getFilteredGames();
       const container = document.getElementById("gamesContainer");
       if (list.length === 0) {
@@ -1173,7 +1184,7 @@
       } else {
         container.innerHTML = `<div class="bg-[#18120e] border border-stone-800 rounded-3xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead><tr class="border-b border-stone-800 bg-[#120d0a] text-stone-400 text-xs">
-            <th class="py-3.5 px-4">게임</th><th class="py-3.5 px-3">👍 추천</th><th class="py-3.5 px-3">스팀 현재가</th><th class="py-3.5 px-3">플레이타임</th><th class="py-3.5 px-3">상태</th><th class="py-3.5 px-4 text-right">상점</th>
+            <th class="py-3.5 px-4">게임</th><th class="py-3.5 px-3">👍 추천</th><th class="py-3.5 px-3">보유</th><th class="py-3.5 px-3">스팀 현재가</th><th class="py-3.5 px-3">플레이타임</th><th class="py-3.5 px-3">상태</th><th class="py-3.5 px-4 text-right">상점</th>
           </tr></thead>
           <tbody class="divide-y divide-stone-800/70">` + list.map(g => {
             const img = getSteamHeaderImage(g.url, g.headerImage);
@@ -1183,6 +1194,7 @@
                 <div><div class="font-bold text-white">${g.title} ${g.rianfoxPick ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-orange-500 text-stone-950 font-extrabold">🦊 취향!</span>' : ''}</div><div class="text-[11px] text-stone-400 line-clamp-1">${g.reason || ''}</div></div>
               </td>
               <td class="py-3 px-3 font-bold text-orange-300">👍 ${g.votes}</td>
+              <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md font-bold text-xs ${g.purchased ? 'bg-emerald-500/20 text-emerald-300' : 'bg-stone-800 text-stone-400'}">${g.purchased ? 'O' : 'X'}</span></td>
               <td class="py-3 px-3 font-bold ${g.isOnSale ? 'text-emerald-400' : 'text-stone-200'}">${formatKRW(g.currentPrice)} ${g.isOnSale ? `<span class="text-[10px] bg-emerald-500 text-stone-950 px-1 rounded font-extrabold">-${g.discountPercent}%</span>` : ''}</td>
               <td class="py-3 px-3 text-amber-200">${g.playtime || '미정'}</td>
               <td class="py-3 px-3 text-stone-300">${g.playStatus}</td>
@@ -1192,33 +1204,83 @@
       }
     }
 
-    function openRoulette() {
-      const list = getFilteredGames().filter(g => g.playStatus !== "✅ 플레이 완료");
-      const pool = list.length > 0 ? list : allGames;
-      if (pool.length === 0) return;
+    function getRoulettePools() {
+      const filtered = getFilteredGames();
+      const filteredAll = filtered.filter(g => g.playStatus !== "✅ 플레이 완료");
+      const allPool = filteredAll.length > 0 ? filteredAll : allGames.filter(g => g.playStatus !== "✅ 플레이 완료");
+
+      const filteredOwned = filtered.filter(g => g.playStatus !== "✅ 플레이 완료" && g.purchased);
+      const ownedPool = filteredOwned.length > 0 ? filteredOwned : allGames.filter(g => g.playStatus !== "✅ 플레이 완료" && g.purchased);
+
+      return { allPool, ownedPool };
+    }
+
+    function openRoulette(ownedOnly) {
+      if (typeof ownedOnly === "boolean") rouletteOwnedOnly = ownedOnly;
+      if (rouletteTimer) {
+        clearInterval(rouletteTimer);
+        rouletteTimer = null;
+      }
+
+      const { allPool, ownedPool } = getRoulettePools();
+      const pool = rouletteOwnedOnly ? ownedPool : allPool;
+
+      const btnAll = document.getElementById("btnRouletteAll");
+      const btnOwned = document.getElementById("btnRouletteOwned");
+      btnAll.textContent = `🎲 전체 미플레이 (${allPool.length}개)`;
+      btnOwned.textContent = `🛍️ 보유 미플레이만 (${ownedPool.length}개)`;
+      btnAll.className = !rouletteOwnedOnly
+        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-orange-500 text-stone-950 shadow"
+        : "py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-stone-900 text-stone-400 hover:text-stone-200";
+      btnOwned.className = rouletteOwnedOnly
+        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-emerald-500 text-stone-950 shadow"
+        : "py-2 px-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-stone-900 text-stone-400 hover:text-stone-200";
+
       const modal = document.getElementById("rouletteModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
 
+      const imgEl = document.getElementById("rouletteImg");
+      const statusEl = document.getElementById("rouletteStatus");
+      const titleEl = document.getElementById("rouletteTitle");
+      const tagsEl = document.getElementById("rouletteTags");
+      const specsEl = document.getElementById("rouletteSpecs");
+      const linkEl = document.getElementById("rouletteSteamLink");
+
+      if (pool.length === 0) {
+        imgEl.classList.add("hidden");
+        statusEl.textContent = "🛍️ 후보 게임 없음";
+        titleEl.textContent = rouletteOwnedOnly ? "보유 중인 미플레이 게임이 없어요!" : "미플레이 게임이 없어요!";
+        tagsEl.innerHTML = "";
+        specsEl.innerHTML = `<div class="text-center text-stone-400">디스코드 포럼에 🛍️ 이모지를 달거나 필터를 변경해 보세요.</div>`;
+        linkEl.classList.add("hidden");
+        return;
+      }
+
+      statusEl.textContent = rouletteOwnedOnly ? "🛍️ 보유 중인 미플레이 게임 고르는 중..." : "🦊 오늘 할 게임 고르는 중...";
+
       let count = 0;
-      const timer = setInterval(() => {
+      rouletteTimer = setInterval(() => {
         const item = pool[Math.floor(Math.random() * pool.length)];
         const imgUrl = getSteamHeaderImage(item.url, item.headerImage);
-        const imgEl = document.getElementById("rouletteImg");
         if (imgUrl) {
           imgEl.src = imgUrl;
           imgEl.classList.remove("hidden");
         } else {
           imgEl.classList.add("hidden");
         }
-        document.getElementById("rouletteTitle").textContent = item.title;
-        document.getElementById("rouletteSpecs").innerHTML = `
+        titleEl.textContent = item.title;
+        tagsEl.innerHTML = `
+          <span class="text-xs px-2.5 py-0.5 rounded-full font-extrabold ${item.purchased ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-stone-800 text-stone-400 border border-stone-700'}">리안뽁스 보유: ${item.purchased ? 'O' : 'X'}</span>
+          ${item.rianfoxPick ? '<span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500 text-stone-950 font-extrabold">🦊 리안뽁스 취향!</span>' : ''}
+          ${(item.genres || []).map(g => `<span class="text-xs px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300">#${g}</span>`).join('')}
+        `;
+        specsEl.innerHTML = `
           <div>👍 <strong>추천수:</strong> ${item.votes}명</div>
           <div>💰 <strong>스팀 가격:</strong> <span class="text-emerald-400 font-bold">${formatKRW(item.currentPrice)}</span> ${item.isOnSale ? '(-' + item.discountPercent + '% 세일 중!)' : ''}</div>
           <div>⏱️ <strong>플레이타임:</strong> ${item.playtime || '미정'} · <strong>난이도:</strong> ${item.difficulty || '보통'}</div>
           ${item.reason ? `<div>💬 <strong>시청자 추천평:</strong> "${item.reason}"</div>` : ''}
         `;
-        const linkEl = document.getElementById("rouletteSteamLink");
         if (item.url) {
           linkEl.href = item.url;
           linkEl.classList.remove("hidden");
@@ -1226,11 +1288,19 @@
           linkEl.classList.add("hidden");
         }
         count++;
-        if (count > 12) clearInterval(timer);
+        if (count > 12) {
+          clearInterval(rouletteTimer);
+          rouletteTimer = null;
+          statusEl.textContent = rouletteOwnedOnly ? "🛍️ 보유 중인 미플레이 게임 당첨!" : "🎉 오늘의 추천 게임 당첨!";
+        }
       }, 75);
     }
 
     function closeRoulette() {
+      if (rouletteTimer) {
+        clearInterval(rouletteTimer);
+        rouletteTimer = null;
+      }
       const modal = document.getElementById("rouletteModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
