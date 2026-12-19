@@ -81,7 +81,7 @@
     "title": "Big Walk",
     "date": "2026-08-05",
     "votes": 6,
-    "purchased": false,
+    "purchased": true,
     "playStatus": "👀 찜 목록 추가 완료",
     "uploadStatus": "시작 전",
     "genres": [
@@ -485,7 +485,7 @@
     "title": "slime rancher 2(슬라임랜처 2)",
     "date": "2026-12-17",
     "votes": 1,
-    "purchased": false,
+    "purchased": true,
     "playStatus": "시작 전",
     "uploadStatus": "시작 전",
     "genres": [
@@ -563,7 +563,7 @@
     "title": "Manifold Garden",
     "date": "2026-10-19",
     "votes": 1,
-    "purchased": false,
+    "purchased": true,
     "playStatus": "👀 찜 목록 추가 완료",
     "uploadStatus": "시작 전",
     "genres": [
