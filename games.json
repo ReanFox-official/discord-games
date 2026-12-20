@@ -77,6 +77,33 @@
     "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2721890/67d5ccd1a6081e0291dc73cf1c2c9ebdaf6eed34/header.jpg?t=1794537480"
   },
   {
+    "id": 5,
+    "title": "Terraria (테라리아)",
+    "date": "2026-08-13",
+    "votes": 6,
+    "purchased": false,
+    "playStatus": "👀 찜 목록 추가 완료",
+    "uploadStatus": "시작 전",
+    "genres": [
+      "어드벤처",
+      "오픈월드 생존 제작",
+      "어드벤쳐",
+      "액션"
+    ],
+    "difficulty": "어려움",
+    "multiplayer": true,
+    "rianfoxPick": false,
+    "playtime": "최소 25시간 (최종보스 처치 기준)",
+    "regularPrice": 11000,
+    "currentPrice": 5500,
+    "discountPercent": 50,
+    "isOnSale": true,
+    "url": "https://store.steampowered.com/app/105600/Terraria/",
+    "reason": "고통받는 뽁스님을 보고싶네요ㅎ 게임이 아주 재밌습니다 최근에 대규모 업뎃을 해서 한국어도 생기고 컨텐츠도 많아졌습니다 tModLoader라는걸 따로 설치하면 모드도 플레이 할 수 있는데 이게 진짜 오랫동안 할 수 있어요 제 테라리아 플레이 타임의 절반이 모드일 정도로 모드에 재밌는게 많으니 한번 해보시는걸 추천합니다!",
+    "note": "생존 / 오픈월드 / 제작",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636"
+  },
+  {
     "id": 3,
     "title": "Big Walk",
     "date": "2026-08-05",
@@ -128,33 +155,6 @@
     "reason": "난이도가 있는 추리장르지만 독특한 그래픽에서 오는 신기한 경험이 맛있는 리액션을 만들 것 같습니다!  게임을 플레이 한 지 오래 되었지만 기억에 남는 게임입니다.",
     "note": "미스터리 / 추리 / 퍼즐",
     "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/653530/header.jpg?t=1686697594"
-  },
-  {
-    "id": 5,
-    "title": "Terraria (테라리아)",
-    "date": "2026-08-13",
-    "votes": 5,
-    "purchased": false,
-    "playStatus": "👀 찜 목록 추가 완료",
-    "uploadStatus": "시작 전",
-    "genres": [
-      "어드벤처",
-      "오픈월드 생존 제작",
-      "어드벤쳐",
-      "액션"
-    ],
-    "difficulty": "어려움",
-    "multiplayer": true,
-    "rianfoxPick": false,
-    "playtime": "최소 25시간 (최종보스 처치 기준)",
-    "regularPrice": 11000,
-    "currentPrice": 5500,
-    "discountPercent": 50,
-    "isOnSale": true,
-    "url": "https://store.steampowered.com/app/105600/Terraria/",
-    "reason": "고통받는 뽁스님을 보고싶네요ㅎ 게임이 아주 재밌습니다 최근에 대규모 업뎃을 해서 한국어도 생기고 컨텐츠도 많아졌습니다 tModLoader라는걸 따로 설치하면 모드도 플레이 할 수 있는데 이게 진짜 오랫동안 할 수 있어요 제 테라리아 플레이 타임의 절반이 모드일 정도로 모드에 재밌는게 많으니 한번 해보시는걸 추천합니다!",
-    "note": "생존 / 오픈월드 / 제작",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636"
   },
   {
     "id": 6,
