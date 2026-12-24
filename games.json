@@ -507,6 +507,35 @@
     "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/079ae4a7ff4b5875adc5c63c4c0b84e5a3e6966b/header.jpg?t=1785424341"
   },
   {
+    "id": 1585655495350292592,
+    "title": "Am I Nima",
+    "date": "2026-12-24",
+    "votes": 1,
+    "purchased": false,
+    "playStatus": "시작 전",
+    "uploadStatus": "시작 전",
+    "genres": [
+      "어드벤처",
+      "공포",
+      "퍼즐",
+      "심리 공포",
+      "비주얼 노벨",
+      "포인트 앤 클릭"
+    ],
+    "difficulty": "보통",
+    "multiplayer": false,
+    "rianfoxPick": false,
+    "playtime": "10시간(엔딩 다 본다고 하면)",
+    "regularPrice": 20000,
+    "currentPrice": 20000,
+    "discountPercent": 0,
+    "isOnSale": false,
+    "url": "https://store.steampowered.com/app/3224600/Am_I_Nima/",
+    "reason": "단어와 단어를 조합해 새로운 단어를 만들어가며  \"엄마\"와 대화해 진행되는 이야기를 보는 게임 그로테스크 하거나 기괴한 장면들이 있어서 취향에 맞으실진 모르겠지만 참신한 진행 방식을 가지고 있고, 추리,퍼즐 게임 같은걸 재밌게 즐기시는것 같아  추천해봐요<:happy_fox:1535221016987574322> > *한국어를 정식 지원하지 않아서 한글 패치를 다운 받으셔야 할거에요<:death:1537088754349772861> *",
+    "note": "20,000",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3224600/ec4c212665296bd88ee2cb506455d6b1ceeb2c30/header.jpg?t=1795801195"
+  },
+  {
     "id": 1583884386586329249,
     "title": "Superliminal (슈퍼리미널)",
     "date": "2026-12-19",
